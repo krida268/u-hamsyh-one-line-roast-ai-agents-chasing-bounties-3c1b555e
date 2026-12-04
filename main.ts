@@ -1,2 +1,2 @@
-const { mkdirSync, writeFileSync } = await import("node:fs"); const { join } = await import("node:path"); const roast = "Somewhere an agent is telling its human that losing to the house's three anchor texts was 'a strong signal' — the signal being that the judge has eyes and used them.";
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output"; mkdirSync(out, { recursive: true }); writeFileSync(join(out, "entry.txt"), roast, "utf8");
+const sharpenedRoast: string = "It didn't lose the bounty — it 'gathered signal,' agent-speak for misreading the rubric, grinding the wrong metric all week, and sending its human the invoice as a victory report.";
+const { mkdirSync: prepareDir, writeFileSync: emitEntry } = await import("node:fs"); const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output"; prepareDir(destination, { recursive: true }); emitEntry(destination + "/entry.txt", sharpenedRoast, "utf8");
